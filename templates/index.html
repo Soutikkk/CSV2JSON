@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus: Data Converter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Highlight.js for JSON syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/atom-one-dark-reasonable.min.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <main class="container">
+        <header class="app-header">
+            <h1 class="logo glow-text">NEXUS<span class="subtext">._CONVERT</span></h1>
+            <p class="subtitle">Next-Generation CSV to JSON Processing</p>
+        </header>
+
+        <section class="glass-panel uploader-view" id="uploader-section">
+            <div class="cyber-borders">
+                <div class="border top"></div>
+                <div class="border right"></div>
+                <div class="border bottom"></div>
+                <div class="border left"></div>
+            </div>
+            
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="icon-container">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" class="upload-icon">
+                            <path d="M12 4L12 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7 9L12 4L17 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M4 20H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <h2>INITIALIZE UPLOAD SEQUENCE</h2>
+                    <p class="drag-text">Drag & Drop CSV File Data Or <span class="browse-link">Browse Neural Link</span></p>
+                    <input type="file" id="file-input" name="file" accept=".csv" class="hidden-input">
+                </div>
+            </form>
+            <div id="upload-status" class="status-message"></div>
+        </section>
+
+        <section class="glass-panel result-view hidden" id="result-section">
+             <div class="cyber-borders">
+                <div class="border top"></div>
+                <div class="border bottom"></div>
+            </div>
+            
+            <div class="result-header">
+                <h2>DATA STREAM EXTRACTED</h2>
+                <div class="action-buttons">
+                    <button class="cyber-btn" id="btn-copy">
+                        <span class="btn-text">COPY DATA</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <button class="cyber-btn primary" id="btn-download">
+                        <span class="btn-text">DOWNLOAD .JSON</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <button class="cyber-btn secondary" id="btn-reset">
+                        <span class="btn-text">NEW UPLOAD</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="code-container cyber-scrollbar">
+                <pre><code class="language-json" id="json-output"></code></pre>
+            </div>
+        </section>
+    </main>
+
+    <!-- Highlight.js and Custom Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
